@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    
+    body {
+        @apply font-[sans-serif];
+    }
+
+    ::-webkit-scrollbar {
+        @apply w-2.5 h-2.5;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-gray-200;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-600;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-700;
+    }
+
+    textarea, input:focus {
+        @apply focus:outline-none;
+    }
+
+    .ul-padding{
+        padding-inline-start: 0.9rem;
+    }
+
+    .ul-padding-none{
+        padding-inline-start: 0;
+    }
+}
+
+@layer components{
+    .pi{
+        @apply p-2 mb-2 text-black bg-white rounded text-[0.9rem];
+    }
+
+    .profileInput{
+        @apply pi file:border-0 file:bg-blue-600 file:text-white file:rounded-sm;
+    }
+
+    .flex-col-gap-2{
+        @apply flex flex-col gap-2;
+    }
+
+    .flex-wrap-gap-2{
+        @apply flex flex-wrap gap-2;
+    }
+
+    .other-input{
+        @apply p-2 mb-2 text-black bg-white rounded focus:placeholder-transparent;
+    }
+
+    .input-title{
+        @apply text-[1rem] text-white font-semibold;
+    }
+
+    .f-col{
+        @apply flex flex-col;
+    }
+
+    .grid-4{
+        @apply grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4;
+    }
+
+    .editable{
+        @apply hover:bg-gray-100 hover:cursor-text outline-none;
+    }
+
+    /* Tech Stack Classes - Professional Format */
+    .tech-stack-container {
+        @apply flex flex-col gap-3 p-4 bg-gray-50 rounded-lg;
+    }
+
+    .tech-stack-grid {
+        @apply grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-2;
+    }
+
+    .tech-skill-badge {
+        @apply bg-blue-600 text-white px-3 py-2 rounded-md text-center text-sm font-medium shadow-sm hover:bg-blue-700 transition-colors duration-200;
+    }
+
+    /* Tech Stack Classes for Resume Display - Clean & Professional */
+    .tech-stack-display {
+        @apply flex flex-wrap gap-2 mb-4;
+    }
+
+    .tech-skill-badge-resume {
+        @apply bg-gray-100 text-gray-800 px-3 py-1 rounded-md text-sm font-medium border border-gray-300 hover:bg-gray-200 transition-colors duration-200;
+    }
+
+    /* Alternative professional styles */
+    .tech-skill-badge-modern {
+        @apply bg-white text-gray-700 px-3 py-2 rounded-lg text-sm font-medium border-2 border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 shadow-sm;
+    }
+
+    .tech-skill-badge-dark {
+        @apply bg-gray-800 text-white px-3 py-2 rounded-md text-sm font-medium border border-gray-600 hover:border-gray-500 transition-colors duration-200;
+    }
+
+    .tech-skill-badge-minimal {
+        @apply bg-transparent text-gray-700 px-2 py-1 rounded border border-gray-400 text-sm font-medium hover:bg-gray-50 transition-colors duration-200;
+    }
+}
+
+.name{
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.profession{
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.contact{
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.social-media{
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.section-title{
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.content{
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.sub-content{
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.i-bold{
+    font-weight: 700 !important;
+}
+
+@media print {
+    .exclude-print {
+        display: none;
+    }
+
+    .rm-padding-print {
+        padding: 0;
+    }
+
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    .preview {
+        overflow-y: visible !important;
+    }
+
+    .preview::after {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        opacity: 0.2;
+        font-size: small;
+        text-align: center;
+        z-index: -1;
+    }
+
+    /* Print styles for tech stack */
+    .tech-skill-badge-resume {
+        @apply bg-white text-black border border-gray-400;
+    }
+
+    .tech-stack-display {
+        @apply gap-1;
+    }
+}
